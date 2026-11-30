@@ -1,0 +1,20 @@
+{
+  "name": "دوام — إدارة المخزون والمبيعات",
+  "short_name": "دوام",
+  "description": "تطبيق محلي لإدارة المخزون والمبيعات دون خادم خارجي.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#087a72",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

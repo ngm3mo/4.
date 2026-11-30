@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#087a72" />
+    <meta name="description" content="دوام — إدارة مخزون ومبيعات محلية تعمل دون خادم أو اتصال بالإنترنت." />
+    <title>دوام | إدارة المخزون والمبيعات</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#home" data-page="home" aria-label="الصفحة الرئيسية">
+          <span class="brand-mark">د</span>
+          <span><b>دوام</b><small>إدارة نشاطك بسهولة</small></span>
+        </a>
+        <nav class="nav-list" aria-label="القائمة الرئيسية">
+          <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>الرئيسية</button>
+          <button class="nav-item" data-page="products"><span class="nav-icon">▦</span>الأصناف والمخزون</button>
+          <button class="nav-item" data-page="sale"><span class="nav-icon">＋</span>تسجيل بيع</button>
+          <button class="nav-item" data-page="purchase"><span class="nav-icon">↙</span>تسجيل شراء</button>
+          <button class="nav-item" data-page="invoices"><span class="nav-icon">▤</span>الفواتير</button>
+          <button class="nav-item" data-page="reports"><span class="nav-icon">▥</span>التقارير والتنبيهات</button>
+          <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>الإعدادات والنسخ</button>
+        </nav>
+        <div class="sidebar-note"><span class="local-dot"></span>بياناتك محفوظة على هذا الجهاز</div>
+        <div class="developer">تطوير <b dir="ltr">DEV/ Mahmoud Farhat</b><a href="https://wa.me/201551040883" target="_blank" rel="noopener noreferrer" dir="ltr">واتساب: +201551040883</a></div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div><span class="eyebrow" id="today-label">إدارة محلية</span><h1 id="page-title">نظرة عامة</h1></div>
+          <div class="top-actions"><span class="offline-badge"><span class="local-dot"></span>يعمل محليًا</span><button class="button primary" data-action="quick-sale">＋ بيع جديد</button></div>
+        </header>
+        <div id="app-content" aria-live="polite"></div>
+        <footer class="mobile-footer">دوام — بيانات محلية على جهازك</footer>
+      </main>
+    </div>
+
+    <nav class="mobile-nav" aria-label="التنقل">
+      <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span><small>الرئيسية</small></button>
+      <button class="nav-item" data-page="products"><span class="nav-icon">▦</span><small>المخزون</small></button>
+      <button class="nav-item" data-page="sale"><span class="nav-icon">＋</span><small>بيع</small></button>
+      <button class="nav-item" data-page="invoices"><span class="nav-icon">▤</span><small>الفواتير</small></button>
+      <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><small>الإعدادات</small></button>
+    </nav>
+
+    <dialog id="product-dialog" class="dialog-card">
+      <form id="product-form" method="dialog">
+        <div class="dialog-heading"><div><span class="eyebrow">بيانات الصنف</span><h2 id="product-dialog-title">إضافة صنف</h2></div><button class="icon-button" type="button" data-action="close-dialog" aria-label="إغلاق">×</button></div>
+        <input type="hidden" name="id" />
+        <div class="form-grid">
+          <label>اسم الصنف *<input name="name" required maxlength="100" placeholder="مثال: باراسيتامول 500 مجم" /></label>
+          <label>التصنيف<input name="category" maxlength="60" placeholder="أدوية، مستلزمات..." /></label>
+          <label>الباركود<input name="barcode" maxlength="80" /></label>
+          <label>وحدة البيع<input name="unit" maxlength="30" value="قطعة" /></label>
+          <label>سعر الشراء<input name="cost" type="number" min="0" step="0.01" required value="0" /></label>
+          <label>سعر البيع<input name="price" type="number" min="0" step="0.01" required value="0" /></label>
+          <label>الكمية الحالية<input name="stock" type="number" min="0" step="1" required value="0" /></label>
+          <label>حد التنبيه للمخزون<input name="minStock" type="number" min="0" step="1" value="5" /></label>
+          <label>الصلاحية (اختياري)<input name="expiry" type="date" /></label>
+          <label class="wide">ملاحظات<input name="notes" maxlength="250" placeholder="ملاحظات اختيارية" /></label>
+        </div>
+        <div class="dialog-actions"><button class="button" type="button" data-action="close-dialog">إلغاء</button><button class="button primary" type="submit">حفظ الصنف</button></div>
+      </form>
+    </dialog>
+    <dialog id="invoice-dialog" class="dialog-card"></dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
